@@ -1,0 +1,231 @@
+USE [master]
+GO
+/****** Object:  Database [ParkingServices]    Script Date: 3/24/2026 7:01:34 PM ******/
+CREATE DATABASE [ParkingServices]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'ParkingServices', FILENAME = N'D:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\ParkingServices.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'ParkingServices_log', FILENAME = N'D:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\ParkingServices_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
+GO
+ALTER DATABASE [ParkingServices] SET COMPATIBILITY_LEVEL = 160
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [ParkingServices].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [ParkingServices] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [ParkingServices] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [ParkingServices] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [ParkingServices] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [ParkingServices] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [ParkingServices] SET AUTO_CLOSE ON 
+GO
+ALTER DATABASE [ParkingServices] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [ParkingServices] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [ParkingServices] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [ParkingServices] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [ParkingServices] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [ParkingServices] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [ParkingServices] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [ParkingServices] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [ParkingServices] SET  ENABLE_BROKER 
+GO
+ALTER DATABASE [ParkingServices] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [ParkingServices] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [ParkingServices] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [ParkingServices] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [ParkingServices] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [ParkingServices] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [ParkingServices] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [ParkingServices] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [ParkingServices] SET  MULTI_USER 
+GO
+ALTER DATABASE [ParkingServices] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [ParkingServices] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [ParkingServices] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [ParkingServices] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [ParkingServices] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [ParkingServices] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [ParkingServices] SET QUERY_STORE = ON
+GO
+ALTER DATABASE [ParkingServices] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30), DATA_FLUSH_INTERVAL_SECONDS = 900, INTERVAL_LENGTH_MINUTES = 60, MAX_STORAGE_SIZE_MB = 1000, QUERY_CAPTURE_MODE = AUTO, SIZE_BASED_CLEANUP_MODE = AUTO, MAX_PLANS_PER_QUERY = 200, WAIT_STATS_CAPTURE_MODE = ON)
+GO
+USE [ParkingServices]
+GO
+/****** Object:  Table [dbo].[ParkingConfig]    Script Date: 3/24/2026 7:01:34 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ParkingConfig](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[CenaPoSatu] [decimal](10, 2) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ParkingMesto]    Script Date: 3/24/2026 7:01:34 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ParkingMesto](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Mesto] [varchar](50) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ParkingZauzeto]    Script Date: 3/24/2026 7:01:34 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ParkingZauzeto](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Mesto] [nvarchar](50) NULL,
+	[Ime] [nvarchar](50) NULL,
+	[Prezime] [nvarchar](50) NULL,
+	[JMBG] [nvarchar](13) NULL,
+	[ModelAuta] [nvarchar](50) NULL,
+	[VremePocetka] [datetime] NULL,
+	[VremeZavrsetka] [datetime] NULL,
+	[GodisteVozila] [int] NULL,
+	[Tablice] [nvarchar](20) NULL,
+	[UkupnaMinutaza] [int] NULL,
+	[CenaPoSatu] [decimal](10, 2) NULL,
+	[UkupanIznos] [decimal](10, 2) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[ParkingConfig] ON 
+GO
+INSERT [dbo].[ParkingConfig] ([Id], [CenaPoSatu]) VALUES (1, CAST(50.00 AS Decimal(10, 2)))
+GO
+INSERT [dbo].[ParkingConfig] ([Id], [CenaPoSatu]) VALUES (2, CAST(100.00 AS Decimal(10, 2)))
+GO
+INSERT [dbo].[ParkingConfig] ([Id], [CenaPoSatu]) VALUES (3, CAST(100.00 AS Decimal(10, 2)))
+GO
+INSERT [dbo].[ParkingConfig] ([Id], [CenaPoSatu]) VALUES (4, CAST(200.00 AS Decimal(10, 2)))
+GO
+SET IDENTITY_INSERT [dbo].[ParkingConfig] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ParkingMesto] ON 
+GO
+INSERT [dbo].[ParkingMesto] ([ID], [Mesto]) VALUES (1, N'Parking - Mesto 001')
+GO
+INSERT [dbo].[ParkingMesto] ([ID], [Mesto]) VALUES (2, N'Parking - Mesto 002')
+GO
+INSERT [dbo].[ParkingMesto] ([ID], [Mesto]) VALUES (3, N'Parking - Mesto 003')
+GO
+INSERT [dbo].[ParkingMesto] ([ID], [Mesto]) VALUES (4, N'Parking - Mesto 004')
+GO
+INSERT [dbo].[ParkingMesto] ([ID], [Mesto]) VALUES (5, N'Parking - Mesto 005')
+GO
+INSERT [dbo].[ParkingMesto] ([ID], [Mesto]) VALUES (6, N'Parking - Mesto 007')
+GO
+INSERT [dbo].[ParkingMesto] ([ID], [Mesto]) VALUES (7, N'Parking - Mesto 008')
+GO
+INSERT [dbo].[ParkingMesto] ([ID], [Mesto]) VALUES (8, N'Parking - Mesto 009')
+GO
+INSERT [dbo].[ParkingMesto] ([ID], [Mesto]) VALUES (9, N'Parking - Mesto 010')
+GO
+SET IDENTITY_INSERT [dbo].[ParkingMesto] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ParkingZauzeto] ON 
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (1, N'Parking - Mesto 001', N'Mesto 1', N'Velimirovic', N'0228255345645', N'Volvo V 40', CAST(N'2025-10-31T19:30:16.060' AS DateTime), CAST(N'2025-10-31T19:30:43.160' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (2, N'Parking - Mesto 001', N'Parking Mesto - 1', N'Velimirovic', N'5610652065', N'Volvo V40 ', CAST(N'2025-10-31T19:31:11.987' AS DateTime), CAST(N'2025-10-31T19:42:34.633' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (3, N'Parking - Mesto 001', N'Miljan', N'Velimirovic', N'895562548', N'Volvo V 40', CAST(N'2025-10-31T19:48:26.293' AS DateTime), CAST(N'2025-10-31T19:48:31.690' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (4, N'Parking - Mesto 001', N'Miljan', N'Velimirovic', N'5456465465', N'Volvo V 40', CAST(N'2025-10-31T19:49:05.677' AS DateTime), CAST(N'2025-10-31T19:50:16.563' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (5, N'Parking - Mesto 001', N'Miljan', N'Velimirovic', N'02855465', N'Audi A3', CAST(N'2025-10-31T19:50:35.213' AS DateTime), CAST(N'2025-10-31T19:50:41.050' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (6, N'Parking - Mesto 001', N'Miljan', N'Velimirovic', N'852982899828', N'Audi Q5', CAST(N'2025-10-31T19:52:03.887' AS DateTime), CAST(N'2025-10-31T19:54:38.080' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (7, N'Parking - Mesto 001', N'Miki', N'Veli', N'82982', N'Audi A8', CAST(N'2025-10-31T19:58:34.110' AS DateTime), CAST(N'2025-10-31T19:58:37.630' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (8, N'Parking - Mesto 001', N'sdsd', N'sdsd', N'sdsd', N'sdsd', CAST(N'2025-10-31T19:59:19.727' AS DateTime), CAST(N'2025-10-31T19:59:22.510' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (9, N'Parking - Mesto 002', N'Marko', N'Velimirovic', N'0255483635', N'Opel Astra H', CAST(N'2025-10-31T20:01:16.990' AS DateTime), CAST(N'2025-10-31T20:01:20.127' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (10, N'Parking - Mesto 002', N'sd', N'd', N'sds', N'dsd', CAST(N'2025-10-31T20:14:53.337' AS DateTime), CAST(N'2025-10-31T20:31:47.117' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (11, N'Parking - Mesto 004', N'th', N'th', N'h', N'th', CAST(N'2025-10-31T21:37:07.953' AS DateTime), CAST(N'2025-10-31T21:37:33.987' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (12, N'Parking - Mesto 003', N'Miljan', N'Velimirovic', N'0225589542233', N'Volvo V40 V4', CAST(N'2025-10-31T21:56:24.800' AS DateTime), CAST(N'2025-10-31T22:00:35.750' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (13, N'Parking - Mesto 001', N'Miljan', N'Velimirovic', N'02885455632', N'Volov V 40', CAST(N'2025-10-31T22:11:56.473' AS DateTime), CAST(N'2025-10-31T22:21:03.193' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (14, N'Parking - Mesto 003', N'Andjelija ', N'velimirovic', N'64654654654', N'Opel Astra H', CAST(N'2025-10-31T22:21:56.890' AS DateTime), CAST(N'2025-10-31T23:07:11.710' AS DateTime), NULL, NULL, NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (15, N'Parking - Mesto 004', N'Miljan', N'Velimirovic', N'0288554563', N'Volvo V40', CAST(N'2025-10-31T23:18:12.010' AS DateTime), CAST(N'2025-10-31T23:18:15.017' AS DateTime), 2015, N'NP/JD/104', NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (16, N'Parking - Mesto 004', N'Miljan', N'Velimirovic', N'0285545632', N'Volvo V40', CAST(N'2025-10-31T23:19:07.543' AS DateTime), CAST(N'2025-10-31T23:43:23.127' AS DateTime), 2015, N'NP/107/JD', NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (17, N'Parking - Mesto 004', N'Miljan', N'Velimirovic', N'0258556656', N'Volvo V40', CAST(N'2025-11-01T04:07:49.970' AS DateTime), CAST(N'2025-11-01T15:13:47.853' AS DateTime), 2015, N'NP-105-JD', NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (19, N'Parking - Mesto 005', N'Andjelija', N'Velimirovic', N'02533645284', N'BMW 5 Paket M', CAST(N'2025-11-01T15:13:40.763' AS DateTime), CAST(N'2025-11-01T18:00:51.797' AS DateTime), 2025, N'KG-20-MP', 167, CAST(100.00 AS Decimal(10, 2)), CAST(278.64 AS Decimal(10, 2)))
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (20, N'Parking - Mesto 009', N'Miljan', N'Velmirovic', N'5165456465', N'Volvo V40', CAST(N'2025-11-01T20:44:09.337' AS DateTime), CAST(N'2025-11-01T20:44:12.610' AS DateTime), 2008, N'KM-105-MM', 0, CAST(100.00 AS Decimal(10, 2)), CAST(0.09 AS Decimal(10, 2)))
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (21, N'Parking - Mesto 007', N'Andjelija ', N'Velimirovic', N'0255487922456', N'Mercedes Benz AMG klasa', CAST(N'2025-11-01T20:47:18.073' AS DateTime), CAST(N'2025-11-01T20:52:44.580' AS DateTime), 2025, N'KG-105-KK', 5, CAST(100.00 AS Decimal(10, 2)), CAST(9.07 AS Decimal(10, 2)))
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (22, N'Parking - Mesto 005', N'Marko', N'Velimirovic', N'54654687687', N'Opel Astra H', CAST(N'2025-11-01T20:50:57.747' AS DateTime), CAST(N'2025-11-01T20:56:01.870' AS DateTime), 2007, N'NP-107-JD', 5, CAST(100.00 AS Decimal(10, 2)), CAST(8.45 AS Decimal(10, 2)))
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (23, N'Parking - Mesto 004', N'Andjelija', N'Velimirovic', N'54654654654', N'BMW 520 M paket', CAST(N'2025-11-01T21:01:59.260' AS DateTime), NULL, 2025, N'KG-105-JI', NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (24, N'Parking - Mesto 009', N'Miljan', N'Velmirovic', N'5643546545', N'VOLVO V40 Design', CAST(N'2025-11-01T21:02:36.233' AS DateTime), CAST(N'2025-11-01T21:11:53.807' AS DateTime), 2020, N'KG-122-KL', 9, CAST(200.00 AS Decimal(10, 2)), CAST(30.98 AS Decimal(10, 2)))
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (25, N'Parking - Mesto 007', N'Lui', N'Velimirovic', N'54654654654', N'Kawasaki ', CAST(N'2025-11-01T21:03:08.820' AS DateTime), CAST(N'2025-11-02T02:14:03.640' AS DateTime), 2022, N'KM-444-JJ', 311, CAST(200.00 AS Decimal(10, 2)), CAST(1036.38 AS Decimal(10, 2)))
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (26, N'Parking - Mesto 001', N'Jovana', N'Jokanovic', N'454354654', N'Golf 7 GTI', CAST(N'2025-11-01T21:03:47.857' AS DateTime), NULL, 2022, N'KG-444-LL', NULL, NULL, NULL)
+GO
+INSERT [dbo].[ParkingZauzeto] ([Id], [Mesto], [Ime], [Prezime], [JMBG], [ModelAuta], [VremePocetka], [VremeZavrsetka], [GodisteVozila], [Tablice], [UkupnaMinutaza], [CenaPoSatu], [UkupanIznos]) VALUES (27, N'Parking - Mesto 003', N'Irena', N'Velimirovic', N'56465454', N'Opel Zafira', CAST(N'2025-11-01T21:05:36.253' AS DateTime), NULL, 2022, N'RA-555-HG', NULL, NULL, NULL)
+GO
+SET IDENTITY_INSERT [dbo].[ParkingZauzeto] OFF
+GO
+USE [master]
+GO
+ALTER DATABASE [ParkingServices] SET  READ_WRITE 
+GO
